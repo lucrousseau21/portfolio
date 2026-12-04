@@ -7,7 +7,7 @@ export const Contact = () => {
   return (
     <Section className="flex flex-col items-start gap-4">
       <Card className="p-4 rounded-3xl w-full">
-        <div className="ps-4 pb-4">
+        <div className="ps-2 sm:ps-4 pb-4">
           <Badge variant={"outline"}>Contact me </Badge>
           <h2 className="pb-2 text-xl font-semibold tracking-tight first:mt-0">
             J&apos;adorerais travailler avec vous !

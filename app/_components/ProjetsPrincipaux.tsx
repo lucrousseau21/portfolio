@@ -11,7 +11,7 @@ export default function ProjetsPrincipaux() {
 
   return (
     <Section className="flex flex-col w-full gap-4">
-      <div className="ps-4 pb-2 flex items-center justify-between">
+      <div className="ps-1 sm:ps-4 pb-2 flex flex-wrap items-end justify-between gap-2">
         <div>
           <Badge variant={"outline"}>Main Projects</Badge>
           <h2 className="pb-1 text-xl font-semibold tracking-tight first:mt-0">

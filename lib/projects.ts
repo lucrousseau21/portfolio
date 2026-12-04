@@ -15,6 +15,9 @@ export interface Project {
   githubUrl?: string;
   date: string;
   isTemplate?: boolean;
+  role?: string;
+  context?: string;
+  highlights?: string[];
 }
 
 export const CATEGORIES: ProjectCategory[] = ["Ecole", "Pro", "Perso"];
@@ -38,6 +41,13 @@ export const PROJECTS: Project[] = [
     url: "https://www.facebook.com/distillerie.gueules.noires",
     date: "2024",
     isTemplate: false,
+    context: "Stage en entreprise — Distillerie Gueules Noires",
+    role: "Développeur Web & Communication",
+    highlights: [
+      "Conception et mise en page complète du site vitrine et e-commerce sous WordPress avec Divi.",
+      "Mise en place et configuration de la boutique en ligne via WooCommerce.",
+      "Gestion éditoriale du blog et accompagnement sur la communication digitale avec le commanditaire.",
+    ],
   },
   {
     id: "initiation-scss-animation",
@@ -54,6 +64,13 @@ export const PROJECTS: Project[] = [
     imageAlt: "Illustration du projet d'initiation SCSS et animations GSAP",
     date: "2023 - 2024",
     isTemplate: false,
+    context: "Projet institutionnel en groupe (IUT)",
+    role: "Intégrateur & Développeur Front-end",
+    highlights: [
+      "Découverte et structuration modulaire des feuilles de style avec le préprocesseur SCSS.",
+      "Création d'animations synchronisées au défilement grâce à GSAP et ScrollTrigger.",
+      "Mise en scène interactive et narrative autour d'une exposition photographique fictive.",
+    ],
   },
   {
     id: "template-api-microservices",
@@ -72,6 +89,13 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/lucrousseau21",
     date: "2024 - 2025",
     isTemplate: true,
+    context: "Projet professionnel — Architecture Backend",
+    role: "Développeur Back-end",
+    highlights: [
+      "Authentification sécurisée par JWT avec contrôle d'accès basé sur les rôles (RBAC).",
+      "Mise en cache des requêtes critiques via Redis et documentation OpenAPI/Swagger.",
+      "Conteneurisation complète de l'environnement avec Docker et PostgreSQL.",
+    ],
   },
   {
     id: "template-ecommerce-headless",
@@ -90,6 +114,13 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/lucrousseau21",
     date: "2025",
     isTemplate: true,
+    context: "Projet personnel Fullstack",
+    role: "Développeur Fullstack",
+    highlights: [
+      "Catalogue produit réactif avec panier temps réel et tunnel de paiement Stripe Checkout.",
+      "Traitement sécurisé des webhooks et persistance des commandes via Prisma.",
+      "Tableau de bord back-office pour le suivi des ventes, stocks et indicateurs clés.",
+    ],
   },
   {
     id: "template-portail-academique",
@@ -108,5 +139,16 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/lucrousseau21",
     date: "2024",
     isTemplate: true,
+    context: "Projet universitaire",
+    role: "Développeur Back-end",
+    highlights: [
+      "Modélisation relationnelle complète des cours, notes et emplois du temps avec Doctrine ORM.",
+      "Gestion multi-profils sécurisée (étudiants, enseignants, administrateurs).",
+      "Exposition d'endpoints REST documentés et journalisation des actions critiques.",
+    ],
   },
 ];
+
+export function getProjectById(id: string): Project | undefined {
+  return PROJECTS.find((project) => project.id === id);
+}

@@ -48,13 +48,19 @@ const TECH_KEYWORDS = [
 ];
 
 // Helper pour formater automatiquement les paragraphes avec <Code>
-function FormattedParagraph({ text }: { text: string }) {
+export function FormattedParagraph({
+  text,
+  className,
+}: {
+  text: string;
+  className?: string;
+}) {
   const escaped = TECH_KEYWORDS.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const regex = new RegExp(`(${escaped.join("|")})`, "g");
   const parts = text.split(regex);
 
   return (
-    <p className="text-sm text-muted-foreground leading-relaxed">
+    <p className={cn("text-sm text-muted-foreground leading-relaxed", className)}>
       {parts.map((part, idx) => {
         if (TECH_KEYWORDS.includes(part)) {
           return <Code key={idx}>{part}</Code>;
@@ -92,7 +98,7 @@ export const ProjectCard = ({
   return (
     <Card
       className={cn(
-        "rounded-3xl bg-card border border-border shadow-sm hover:border-primary/25 transition-all overflow-hidden flex flex-col md:flex-row items-stretch group",
+        "relative rounded-3xl bg-card border border-border shadow-sm hover:border-primary/25 transition-all overflow-hidden flex flex-col md:flex-row items-stretch group cursor-pointer",
         isReversed && "md:flex-row-reverse",
         className
       )}
@@ -139,9 +145,14 @@ export const ProjectCard = ({
             </span>
           </div>
 
-          {/* Titre du projet */}
+          {/* Titre du projet avec lien étendu sur toute la carte */}
           <h2 className="text-xl sm:text-2xl font-semibold tracking-tight font-fredoka text-foreground">
-            {project.title}
+            <Link
+              href={`/works/${project.id}`}
+              className="after:absolute after:inset-0 after:z-10 focus:outline-none"
+            >
+              {project.title}
+            </Link>
           </h2>
 
           {/* Paragraphes de description avec mise en valeur des technologies */}
@@ -171,7 +182,7 @@ export const ProjectCard = ({
                 rel="noopener noreferrer"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "sm" }),
-                  "rounded-xl text-xs gap-1.5"
+                  "relative z-20 rounded-xl text-xs gap-1.5"
                 )}
               >
                 <span>Visiter le site</span>
@@ -186,7 +197,7 @@ export const ProjectCard = ({
                 rel="noopener noreferrer"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "sm" }),
-                  "rounded-xl text-xs gap-1.5"
+                  "relative z-20 rounded-xl text-xs gap-1.5"
                 )}
               >
                 <GithubIcon size={14} className="text-foreground" />

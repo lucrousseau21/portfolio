@@ -1,4 +1,3 @@
-// import Image from "next/image";
 import { Header } from './_components/Header';
 import { Acceuil } from "./_components/Acceuil";
 import { Spacing } from "./_components/modules/Spacing";
@@ -10,7 +9,7 @@ import ProjetsPrincipaux from "./_components/ProjetsPrincipaux";
 
 export default function Home() {
   return (
-    <main>
+    <main className="overflow-x-clip">
       <Header />
 
       <Spacing size="md" />
