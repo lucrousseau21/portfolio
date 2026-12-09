@@ -17,8 +17,8 @@ export const Contact = () => {
           <ContactCard
             className="flex-1 rounded-2xl"
             name="Luc Rousseau"
-            image="https://media.licdn.com/dms/image/v2/D4E03AQGhng3fGKg_lw/profile-displayphoto-shrink_200_200/B4EZPbT38GHkAY-/0/1734551240861?e=1757548800&v=beta&t=uf8Lk6XLTYvOR5Sc5NtcSa3V29Mmfj-jpIJSQ5yX6BA"
-            mediumImage="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/LinkedIn_icon.svg/1200px-LinkedIn_icon.svg.png"
+            image="images/portrait2.jpg"
+            mediumImage="images/logo_linkedin.svg"
             description="Linkedin"
             url="https://www.linkedin.com/in/luc-rousseau/"
           />
