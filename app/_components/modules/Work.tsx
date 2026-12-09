@@ -5,7 +5,7 @@ export type WorkProps = {
   image: string;
   title: string;
   role: string;
-  date: string;
+  date: string | string[];
   url: string;
   formation?: boolean;
   alternance?: boolean;
@@ -27,14 +27,24 @@ export const Work = (props: WorkProps) => {
       <div className="mr-auto">
         {/* <div className="flex items-center gap-2"> */}
         <div>
-          {props.formation && <Badge variant="outline">Formation</Badge>}
-          {props.alternance && <Badge variant="outline">Alternance</Badge>}
-          {props.stage && <Badge variant="outline">Stage</Badge>}
+          {(props.formation || props.alternance || props.stage) && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {props.formation && <Badge variant="outline">Formation</Badge>}
+              {props.stage && <Badge variant="outline">Stage</Badge>}
+              {props.alternance && <Badge variant="outline">Alternance</Badge>}
+            </div>
+          )}
           <p className="text-base font-semibold">{props.title}</p>
         </div>
         <p className="text-xs text-muted-foreground">{props.role}</p>
       </div>
-      <p className="text-xs text-end text-muted-foreground min-w-[80px] max-w-[100px]">{props.date}</p>
+      <div className="text-xs text-end text-muted-foreground min-w-[80px] max-w-[100px] flex flex-col">
+        {Array.isArray(props.date) ? (
+          props.date.map((d, index) => <span key={index}>{d}</span>)
+        ) : (
+          <span>{props.date}</span>
+        )}
+      </div>
     </Link>
   );
 };
