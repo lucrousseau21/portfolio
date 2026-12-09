@@ -112,17 +112,10 @@ const WORK: WorkProps[] = [
   {
     image: "images/logo_efficienceit.jpg",
     title: "Efficience IT",
-    role: "",
-    date: "2026",
+    role: "Développeur front-end avec Next.js et Material UI, manipulation d'API construites avec Symfony",
+    date: ["2026", "2025"],
     url: "https://www.itefficience.com",
     alternance: true,
-  },
-  {
-    image: "images/logo_efficienceit.jpg",
-    title: "Efficience IT",
-    role: "Développeur front-end avec Next.js et Material UI, manipulation d'API construites avec Symfony",
-    date: "2025",
-    url: "https://www.itefficience.com",
     stage: true,
   },
   {

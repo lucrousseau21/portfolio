@@ -22,7 +22,7 @@ export const ContactCard = (props: {
             alt={props.name}
             width={40}
             height={40}
-            className="w-10 h-10 rounded-full object-contain"
+            className="w-10 h-10 rounded-full object-cover"
           />
           <Image
             src={props.mediumImage}
