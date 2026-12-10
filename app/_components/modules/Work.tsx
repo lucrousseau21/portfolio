@@ -22,16 +22,24 @@ export const Work = (props: WorkProps) => {
       />
       <div className="mr-auto min-w-0 flex-1">
         <div>
-          {props.formation && <Badge variant="outline">Formation</Badge>}
-          {props.alternance && <Badge variant="outline">Alternance</Badge>}
-          {props.stage && <Badge variant="outline">Stage</Badge>}
+          {(props.formation || props.alternance || props.stage) && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {props.formation && <Badge variant="outline">Formation</Badge>}
+              {props.stage && <Badge variant="outline">Stage</Badge>}
+              {props.alternance && <Badge variant="outline">Alternance</Badge>}
+            </div>
+          )}
           <p className="text-sm sm:text-base font-semibold">{props.title}</p>
         </div>
         <p className="text-xs text-muted-foreground">{props.role}</p>
       </div>
-      <p className="text-xs text-end text-muted-foreground shrink-0 whitespace-nowrap">
-        {props.date}
-      </p>
+      <div className="text-xs text-end text-muted-foreground shrink-0 whitespace-nowrap flex flex-col">
+        {Array.isArray(props.date) ? (
+          props.date.map((d, index) => <span key={index}>{d}</span>)
+        ) : (
+          <span>{props.date}</span>
+        )}
+      </div>
     </Link>
   );
 };

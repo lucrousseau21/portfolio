@@ -17,8 +17,9 @@ export const Acceuil = () => {
           En première année de{" "}
           <Code className="inline">
             MBA Développeur Full-Stack à MyDigitalSchool
-          </Code>{" "}
-          et actuellement en alternance chez Efficience IT.
+          </Code>
+          , je suis actuellement à la recherche d&apos;une alternance pour
+          finaliser ma dernière année du diplôme.
         </p>
       </div>
       <div className="flex-[1] w-full flex justify-center lg:justify-end">
