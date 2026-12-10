@@ -167,13 +167,18 @@ export default async function ProjectDetailPage({
 
       {/* Visuel principal */}
       <Section className="w-full">
-        <div className="relative w-full h-64 sm:h-80 md:h-[420px] rounded-3xl overflow-hidden border border-border bg-accent/10 shadow-sm">
+        <div
+          className={cn(
+            "relative w-full h-64 sm:h-80 md:h-[420px] rounded-3xl overflow-hidden border border-border bg-accent/10 shadow-sm",
+            project.imageContainerClassName
+          )}
+        >
           <Image
             src={project.image}
             alt={project.imageAlt}
             fill
             priority
-            className="object-cover"
+            className={cn("object-cover", project.imageClassName)}
             sizes="(max-width: 896px) 100vw, 896px"
           />
         </div>

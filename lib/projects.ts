@@ -11,6 +11,8 @@ export interface Project {
   technologies: string[];
   image: string;
   imageAlt: string;
+  imageClassName?: string;
+  imageContainerClassName?: string;
   url?: string;
   githubUrl?: string;
   date: string;
@@ -73,6 +75,34 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: "la-grande-histoire-du-mac",
+    title: "La grande histoire du Mac",
+    shortDescription:
+      "Site one-page animé retraçant par décennie l'histoire du Mac d'Apple, réalisé en 3 jours.",
+    description: [
+      "Projet universitaire de trois jours mené en collaboration avec la spécialité Multimédia de la formation, dans le but de concevoir un site one-page animé retraçant l'histoire du Mac d'Apple par décennie.",
+      "Développé avec Next.js et Tailwind CSS, le site s'appuie sur GSAP et AOS pour orchestrer des animations fluides au défilement et une mise en scène immersive de chaque époque.",
+    ],
+    category: "Ecole",
+    subcategory: "Front",
+    technologies: ["Next.js", "Tailwind CSS", "GSAP", "AOS"],
+    image: "/images/IllustrationMacintosh.png",
+    imageAlt: "Capture d'écran du site La grande histoire du Mac",
+    imageClassName: "object-contain",
+    imageContainerClassName: "bg-white",
+    url: "https://macintosh-eta.vercel.app/",
+    githubUrl: "https://github.com/lucrousseau21/macintosh",
+    date: "2024",
+    isTemplate: false,
+    context: "Projet universitaire en groupe (3 jours — collaboration Multimédia)",
+    role: "Développeur Front-end",
+    highlights: [
+      "Réalisation en équipe de 4 (développement & multimédia) d'une exposition virtuelle one-page sur 3 jours.",
+      "Intégration d'une frise chronologique par décennie (1980 à 2010) avec Next.js et Tailwind CSS.",
+      "Orchestration d'animations interactives et fluides au scroll avec GSAP (dont un objet 3D synchronisé au défilement) et AOS.",
+    ],
+  },
+  {
     id: "template-api-microservices",
     title: "Architecture API REST & Microservices",
     shortDescription: "Conception d'une API backend résiliente avec authentification JWT, cache Redis et conteneurisation Docker.",
@@ -120,31 +150,6 @@ export const PROJECTS: Project[] = [
       "Catalogue produit réactif avec panier temps réel et tunnel de paiement Stripe Checkout.",
       "Traitement sécurisé des webhooks et persistance des commandes via Prisma.",
       "Tableau de bord back-office pour le suivi des ventes, stocks et indicateurs clés.",
-    ],
-  },
-  {
-    id: "template-portail-academique",
-    title: "Portail Académique & Système de Gestion Étudiant",
-    shortDescription: "Système de gestion académique avec API REST, gestion des emplois du temps et base relationnelle.",
-    description: [
-      "Projet universitaire axé sur la conception d'un système backend robuste pour la gestion centralisée des cours, notes et plannings étudiants.",
-      "Modélisation de données relationnelles complexes, création d'endpoints REST sécurisés et traitement des requêtes d'agrégation statistique.",
-      "Mise en œuvre de règles métier strictes d'accès selon les profils (étudiants, enseignants, administrateurs) et journalisation complète des actions."
-    ],
-    category: "Ecole",
-    subcategory: "Back",
-    technologies: ["Symfony", "PHP", "MySQL", "Doctrine ORM", "REST API", "Docker"],
-    image: "/images/IMG_2510-min.jpg",
-    imageAlt: "Portail académique et système de gestion étudiant",
-    githubUrl: "https://github.com/lucrousseau21",
-    date: "2024",
-    isTemplate: true,
-    context: "Projet universitaire",
-    role: "Développeur Back-end",
-    highlights: [
-      "Modélisation relationnelle complète des cours, notes et emplois du temps avec Doctrine ORM.",
-      "Gestion multi-profils sécurisée (étudiants, enseignants, administrateurs).",
-      "Exposition d'endpoints REST documentés et journalisation des actions critiques.",
     ],
   },
 ];

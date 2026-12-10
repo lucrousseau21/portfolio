@@ -45,6 +45,7 @@ const TECH_KEYWORDS = [
   "PHP",
   "JWT",
   "RBAC",
+  "AOS",
 ];
 
 // Helper pour formater automatiquement les paragraphes avec <Code>
@@ -104,12 +105,17 @@ export const ProjectCard = ({
       )}
     >
       {/* Visuel / Image du projet en pleine hauteur (40% de la largeur du bloc) */}
-      <div className="w-full md:w-[40%] relative min-h-[260px] md:min-h-full shrink-0 overflow-hidden bg-accent/10">
+      <div
+        className={cn(
+          "w-full md:w-[40%] relative min-h-[260px] md:min-h-full shrink-0 overflow-hidden bg-accent/10",
+          project.imageContainerClassName
+        )}
+      >
         <Image
           src={project.image}
           alt={project.imageAlt}
           fill
-          className="object-cover"
+          className={cn("object-cover", project.imageClassName)}
           sizes="(max-width: 768px) 100vw, 40vw"
         />
 
