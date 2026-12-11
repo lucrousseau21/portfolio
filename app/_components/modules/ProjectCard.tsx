@@ -46,6 +46,16 @@ const TECH_KEYWORDS = [
   "JWT",
   "RBAC",
   "AOS",
+  "Supabase Auth",
+  "Supabase",
+  "Edge Functions",
+  "Edge Function",
+  "Deno",
+  "@supabase/ssr",
+  "Row Level Security",
+  "RLS",
+  "football-data.org",
+  "Shadcn UI",
 ];
 
 // Helper pour formater automatiquement les paragraphes avec <Code>
@@ -56,7 +66,8 @@ export function FormattedParagraph({
   text: string;
   className?: string;
 }) {
-  const escaped = TECH_KEYWORDS.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const sortedKeywords = [...TECH_KEYWORDS].sort((a, b) => b.length - a.length);
+  const escaped = sortedKeywords.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const regex = new RegExp(`(${escaped.join("|")})`, "g");
   const parts = text.split(regex);
 
