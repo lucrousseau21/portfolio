@@ -41,6 +41,7 @@ export interface Project {
   urlNote?: string;
   githubUrl?: string;
   date: string;
+  sortDate: string;
   isTemplate?: boolean;
   role?: string;
   context?: string;
@@ -69,7 +70,8 @@ export const PROJECTS: Project[] = [
     image: "/images/IllustrationStageGN.png",
     imageAlt: "Illustration de mon stage chez Gueules Noires",
     url: "https://www.facebook.com/distillerie.gueules.noires",
-    date: "2024",
+    date: "Juin 2024",
+    sortDate: "2024-06-01",
     isTemplate: false,
     context: "Stage en entreprise — Distillerie Gueules Noires",
     role: "Développeur Web & Communication",
@@ -92,7 +94,8 @@ export const PROJECTS: Project[] = [
     technologies: ["GSAP", "ScrollTrigger", "SCSS", "JavaScript", "HTML5"],
     image: "/images/IllustrationProjetIntegration.png",
     imageAlt: "Illustration du projet d'initiation SCSS et animations GSAP",
-    date: "2023 - 2024",
+    date: "Jan. 2024",
+    sortDate: "2024-01-15",
     isTemplate: false,
     context: "Projet institutionnel en groupe (IUT)",
     role: "Intégrateur & Développeur Front-end",
@@ -120,7 +123,8 @@ export const PROJECTS: Project[] = [
     imageContainerClassName: "bg-white",
     url: "https://macintosh-eta.vercel.app/",
     githubUrl: "https://github.com/lucrousseau21/macintosh",
-    date: "2024",
+    date: "Déc. 2024",
+    sortDate: "2024-12-18",
     isTemplate: false,
     context: "Projet universitaire en groupe (3 jours — collaboration Multimédia)",
     role: "Développeur Front-end",
@@ -162,7 +166,8 @@ export const PROJECTS: Project[] = [
     urlNote:
       "Le lien de démo s'appuie sur l'offre gratuite Supabase et peut se mettre en veille après une période d'inactivité. Des captures d'écran de l'application sont disponibles ci-dessous.",
     githubUrl: "https://github.com/lucrousseau21/footballapp",
-    date: "2025 - 2026",
+    date: "Jan. 2026",
+    sortDate: "2026-01-15",
     isTemplate: false,
     context: "Projet école — Architecture Backend & Supabase (MyDigitalSchool)",
     role: "Développeur Back-end & Supabase",
@@ -378,7 +383,8 @@ CREATE POLICY "Users can delete their own favorite teams"
     urlNote:
       "Un mode démo réaliste est actif immédiatement sans compte COROS. La connexion OAuth reste 100 % stateless pour les visiteurs externes ; l'archive historique Neon PostgreSQL est strictement réservée au propriétaire.",
     githubUrl: "https://github.com/lucrousseau21/coros-extended",
-    date: "2026",
+    date: "Déc. 2026",
+    sortDate: "2026-12-13",
     isTemplate: false,
     context: "Projet personnel Fullstack — Biométrie, MCP & Architecture Privée",
     role: "Développeur Fullstack",
@@ -519,4 +525,8 @@ export function encryptArchivePayload(value: unknown, key: Buffer): string {
 
 export function getProjectById(id: string): Project | undefined {
   return PROJECTS.find((project) => project.id === id);
+}
+
+export function getProjectsSortedByDate(): Project[] {
+  return [...PROJECTS].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
 }

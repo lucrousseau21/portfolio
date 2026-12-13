@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Code } from "@/app/_components/modules/Code";
 import { GithubIcon } from "@/app/_components/icons/GithubIcon";
 import { Project, ProjectCategory } from "@/lib/projects";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type ProjectCardProps = {
@@ -184,11 +184,16 @@ export const ProjectCard = ({
             </Link>
           </h2>
 
-          {/* Paragraphes de description avec mise en valeur des technologies */}
+          {/* Aperçu limité à 4 lignes avec indication Lire la suite */}
           <div className="flex flex-col gap-2">
-            {project.description.map((paragraph, pIdx) => (
-              <FormattedParagraph key={pIdx} text={paragraph} />
-            ))}
+            <FormattedParagraph
+              text={project.description.join(" ")}
+              className="line-clamp-4"
+            />
+            <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-foreground/85 group-hover:text-foreground transition-colors w-fit">
+              <span>Lire la suite</span>
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+            </span>
           </div>
         </div>
 

@@ -17,7 +17,11 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { PROJECTS, getProjectById } from "@/lib/projects";
+import {
+  PROJECTS,
+  getProjectById,
+  getProjectsSortedByDate,
+} from "@/lib/projects";
 import {
   ArrowLeft,
   ArrowRight,
@@ -65,16 +69,19 @@ export default async function ProjectDetailPage({
   params,
 }: ProjectDetailPageProps) {
   const { id } = await params;
-  const projectIndex = PROJECTS.findIndex((p) => p.id === id);
+  const sortedProjects = getProjectsSortedByDate();
+  const projectIndex = sortedProjects.findIndex((p) => p.id === id);
 
   if (projectIndex === -1) {
     notFound();
   }
 
-  const project = PROJECTS[projectIndex];
-  const prevProject = projectIndex > 0 ? PROJECTS[projectIndex - 1] : null;
+  const project = sortedProjects[projectIndex];
+  const prevProject = projectIndex > 0 ? sortedProjects[projectIndex - 1] : null;
   const nextProject =
-    projectIndex < PROJECTS.length - 1 ? PROJECTS[projectIndex + 1] : null;
+    projectIndex < sortedProjects.length - 1
+      ? sortedProjects[projectIndex + 1]
+      : null;
 
   return (
     <main className="min-h-screen flex flex-col">

@@ -10,7 +10,11 @@ import { WorksFilterBar } from "@/app/_components/modules/WorksFilterBar";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ProjectCategory, ProjectSubcategory, PROJECTS } from "@/lib/projects";
+import {
+  ProjectCategory,
+  ProjectSubcategory,
+  getProjectsSortedByDate,
+} from "@/lib/projects";
 import { RotateCcw, SearchX } from "lucide-react";
 
 export function WorksClient() {
@@ -20,7 +24,7 @@ export function WorksClient() {
   const [firstSelected, setFirstSelected] = useState<"category" | "subcategory" | null>(null);
 
   const filteredProjects = useMemo(() => {
-    return PROJECTS.filter((project) => {
+    return getProjectsSortedByDate().filter((project) => {
       const matchCategory = selectedCategory === null || project.category === selectedCategory;
       const matchSubcategory =
         selectedSubcategory === null || project.subcategory === selectedSubcategory;
