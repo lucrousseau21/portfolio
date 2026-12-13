@@ -46,6 +46,7 @@ export interface Project {
   context?: string;
   highlights?: string[];
   screenshots?: ProjectScreenshot[];
+  screenshotsSubtitle?: string;
   architecture?: ProjectArchitecture;
 }
 
@@ -338,31 +339,181 @@ CREATE POLICY "Users can delete their own favorite teams"
           "Effectif (/teams/[id]) — Liste des joueurs issue de la table joueurs avec filtrage interactif par poste.",
       },
     ],
+    screenshotsSubtitle:
+      "Captures réalisées sur l'application déployée pour conserver un aperçu permanent même si l'instance gratuite Supabase se met en veille.",
   },
   {
-    id: "template-ecommerce-headless",
-    title: "Plateforme E-Commerce Headless & Analytics",
-    shortDescription: "Solution e-commerce complète avec catalogue réactif, gestion d'état et tunnel de paiement Stripe.",
+    id: "coros-extended",
+    title: "COROS Extended — Dashboard Biométrique & PWA",
+    shortDescription:
+      "Tableau de bord biométrique et d'entraînement inspiré de Whoop/Bevel, connecté au serveur officiel COROS MCP en OAuth 2.1 + PKCE, installable en PWA et doté d'une archive privée chiffrée sur Neon PostgreSQL.",
     description: [
-      "Développement d'une application e-commerce ultra-réactive combinant une vitrine moderne et un tableau de bord d'administration en temps réel.",
-      "Mise en œuvre d'un panier d'achat interactif avec gestion d'état globale, intégration sécurisée de Stripe Checkout et traitement des webhooks de facturation.",
-      "Espace back-office avec visualisation dynamique des indicateurs clés (chiffre d'affaires, commandes récentes, taux de conversion) et gestion des stocks."
+      "Application web et PWA installable sur iOS et Android dédiée à l'analyse biométrique et sportive pour montres COROS : 3 anneaux quotidiens (Sommeil, Récupération avec VFC/FC repos, Effort 0–21), suivi biologie & stress 24h, charge d'entraînement (CTL/ATL, VO2max, prédictions EvoLab), détail de séances, plans et import de tracés GPX/KML.",
+      "Développée avec Next.js 16, React 19, TypeScript, Tailwind CSS v4, Shadcn UI, Recharts et une interface Liquid Glass UI sur mesure (effets de verre, canvas physique et Three.js), elle propose un Mode Démo complet dès l'ouverture et se connecte au serveur officiel COROS MCP en OAuth 2.1 + PKCE avec jetons chiffrés AES-256-GCM dans un cookie HttpOnly.",
+      "Pour allier ouverture publique et historique long terme privé, l'application fonctionne en 100 % stateless pour tout visiteur connecté, tout en embarquant un mode « propriétaire » vérifié côté serveur (COROS_OWNER_ID) qui active une archive personnelle chiffrée sur Neon PostgreSQL.",
     ],
     category: "Perso",
     subcategory: "Fullstack",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "Stripe"],
-    image: "/images/IMG_2548-min.jpg",
-    imageAlt: "Plateforme E-Commerce Headless et Dashboard",
-    githubUrl: "https://github.com/lucrousseau21",
-    date: "2025",
-    isTemplate: true,
-    context: "Projet personnel Fullstack",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "Liquid Glass UI",
+      "Recharts",
+      "COROS MCP",
+      "OAuth 2.1",
+      "PKCE",
+      "Neon PostgreSQL",
+      "AES-256-GCM",
+      "PWA",
+    ],
+    image: "/images/coros-today.png",
+    imageAlt:
+      "Aperçu du mode démo de COROS Extended — Tableau de bord biométrique et anneaux Sommeil, Récupération, Effort",
+    imageClassName: "object-cover object-top",
+    imageContainerClassName: "bg-[#080A0E]",
+    url: "https://coros-extended.vercel.app",
+    urlNote:
+      "Un mode démo réaliste est actif immédiatement sans compte COROS. La connexion OAuth reste 100 % stateless pour les visiteurs externes ; l'archive historique Neon PostgreSQL est strictement réservée au propriétaire.",
+    githubUrl: "https://github.com/lucrousseau21/coros-extended",
+    date: "2026",
+    isTemplate: false,
+    context: "Projet personnel Fullstack — Biométrie, MCP & Architecture Privée",
     role: "Développeur Fullstack",
     highlights: [
-      "Catalogue produit réactif avec panier temps réel et tunnel de paiement Stripe Checkout.",
-      "Traitement sécurisé des webhooks et persistance des commandes via Prisma.",
-      "Tableau de bord back-office pour le suivi des ventes, stocks et indicateurs clés.",
+      "Interface sombre Liquid Glass UI (Next.js 16, Tailwind CSS v4, Shadcn UI, Recharts, Three.js) installable en PWA plein écran sur iOS et Android avec Mode Démo immédiat.",
+      "Intégration du serveur officiel COROS MCP (34 outils) via OAuth 2.1 + PKCE avec enregistrement dynamique de client et cookies HttpOnly chiffrés en AES-256-GCM.",
+      "Mode « propriétaire » vérifié côté serveur (src/lib/coros/owner.ts) comparant l'identifiant COROS de la session à COROS_OWNER_ID : accès 403 aux routes d'archive pour tout autre utilisateur.",
+      "Archive historique privée sur Neon PostgreSQL (@neondatabase/serverless) étendant la fenêtre de consultation de 30 jours à 365 jours, avec chiffrement applicatif AES-256-GCM et pseudonymisation HMAC-SHA256.",
+      "Synchronisation incrémentale et backfill historique par tranches de 31 jours compatibles avec les timeouts serverless Vercel, évitant les appels MCP redondants sur les dates déjà archivées.",
     ],
+    architecture: {
+      summary:
+        "Le projet combine une expérience PWA ouverte (Mode Démo + connexion COROS MCP stateless pour tous) avec une couche serveur privée pensée pour un unique propriétaire : chiffrement applicatif des données de santé et archivage long terme dans Neon PostgreSQL.",
+      flow: [
+        "Next.js 16 + Liquid Glass UI (PWA)",
+        "OAuth 2.1 + PKCE (Cookie AES-256-GCM)",
+        "Serveur officiel COROS MCP",
+        "Check COROS_OWNER_ID -> Neon PostgreSQL chiffré",
+      ],
+      sections: [
+        {
+          title: "1. Frontend PWA, Liquid Glass UI & Mode Démo immédiat",
+          description:
+            "L'interface s'appuie sur Next.js 16, React 19, Tailwind CSS v4, Shadcn UI (@base-ui/react), Recharts et un système Liquid Glass UI dédié (surfaces vitrées, contrôles physiques sur canvas et Three.js). Un Service Worker (public/sw.js) et un manifeste (src/app/manifest.ts) permettent l'installation en PWA plein écran. Sans session active, /api/coros/dashboard génère instantanément un jeu de données réaliste (buildDemoDashboard) couvrant toutes les vues : Aujourd'hui, Biologie, Effort, Plans et Explorateur MCP.",
+        },
+        {
+          title: "2. Connexion officielle COROS MCP en OAuth 2.1 + PKCE (stateless)",
+          description:
+            "Plutôt que de stocker des identifiants COROS, l'application implémente le flux OAuth 2.1 + PKCE avec enregistrement dynamique de client sur les serveurs officiels COROS MCP (Europe mcpeu.coros.com, US, CN, Global), en mode Web 1-clic ou lien externe compatible PWA. Les jetons OAuth sont chiffrés côté serveur en AES-256-GCM (src/lib/coros/session-crypto.ts) dans un cookie HttpOnly découpé en chunks et renouvelés automatiquement. Tout utilisateur externe peut connecter sa montre sans qu'aucune donnée ne soit stockée en base.",
+        },
+        {
+          title: "3. Mode « Propriétaire » : verrouillage serveur sur un seul compte",
+          description:
+            "Pour garantir que seule l'instance personnelle du propriétaire accède à la base de données, src/lib/coros/owner.ts extrait l'identifiant COROS de la session (depuis le JWT ou via une empreinte de profil issue de queryUserInfo) et le compare côté serveur à la variable d'environnement COROS_OWNER_ID. Si la correspondance échoue, les endpoints /api/coros/archive/* renvoient systématiquement une erreur HTTP 403 et le tableau de bord bascule en mode 100 % stateless.",
+          codeSnippet: {
+            filename: "src/lib/coros/owner.ts",
+            language: "TypeScript",
+            code: `export async function resolveOwnerContext(
+  session: CorosTokenSession,
+  client?: CorosMcpClient,
+): Promise<OwnerContext> {
+  const ownerConfigured = isOwnerConfigured();
+  const missingArchiveConfig = getMissingArchiveConfig();
+  const archiveReady = missingArchiveConfig.length === 0;
+
+  // Résolution de l'ID COROS (JWT ou empreinte queryUserInfo)
+  const { userId, updatedSession, mutated } = await resolveSessionUserId(
+    session,
+    client,
+  );
+  const isOwner =
+    ownerConfigured && isOwnerUserId(userId, process.env.COROS_OWNER_ID);
+
+  return {
+    userId,
+    updatedSession,
+    sessionMutated: mutated,
+    isOwner,
+    ownerConfigured,
+    archiveReady,
+    missingArchiveConfig,
+  };
+}`,
+          },
+        },
+        {
+          title: "4. Archive privée Neon PostgreSQL chiffrée & pourquoi ce choix",
+          description:
+            "Pourquoi ajouter Neon alors que COROS MCP fournit déjà les données ? Le serveur MCP limite la fenêtre d'interrogation à quelques jours glissants (7 à 14 jours pour la VFC/sommeil, 30 jours max). Avec Neon PostgreSQL (@neondatabase/serverless), le propriétaire débloque un historique consultable jusqu'à 365 jours (maxDays = archiveActive ? 365 : 30), un backfill par tranches de 31 jours adapté aux timeouts Vercel, et un chargement instantané des dates passées sans rappeler l'API COROS. Réserver cette base au seul propriétaire évite de stocker des données de santé tierces (zéro risque RGPD multi-utilisateurs, quota Neon maîtrisé), tout en protégeant ses propres données au repos : chaque payload JSON est chiffré en AES-256-GCM côté application (COROS_DATA_ENCRYPTION_KEY) et l'identifiant est pseudonymisé par HMAC-SHA256.",
+          codeSnippet: {
+            filename: "db/neon-schema.sql & src/lib/db/archive-crypto.ts",
+            language: "SQL / TypeScript",
+            code: `-- Schéma Neon PostgreSQL : payloads chiffrés AES-256-GCM (v1:<base64url>)
+CREATE TABLE IF NOT EXISTS coros_daily_records (
+  owner_hash TEXT NOT NULL,      -- HMAC-SHA256(key, "coros-owner:" + userId)
+  record_date TEXT NOT NULL,
+  payload_enc TEXT NOT NULL,     -- Données sommeil, VFC, FC, stress, charge chiffrées
+  has_sleep BOOLEAN NOT NULL DEFAULT FALSE,
+  has_hrv BOOLEAN NOT NULL DEFAULT FALSE,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (owner_hash, record_date)
+);
+
+CREATE TABLE IF NOT EXISTS coros_activities (
+  owner_hash TEXT NOT NULL,
+  label_id TEXT NOT NULL,
+  activity_date TEXT NOT NULL,
+  sport_type INTEGER NOT NULL,
+  payload_enc TEXT NOT NULL,
+  detail_enc TEXT,
+  PRIMARY KEY (owner_hash, label_id)
+);
+
+// Chiffrement applicatif avant insertion dans Neon (AES-256-GCM + tag d'authentification)
+export function encryptArchivePayload(value: unknown, key: Buffer): string {
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+  const ciphertext = Buffer.concat([
+    cipher.update(Buffer.from(JSON.stringify(value), "utf8")),
+    cipher.final(),
+  ]);
+  return \`v1:\${Buffer.concat([iv, cipher.getAuthTag(), ciphertext]).toString("base64url")}\`;
+}`,
+          },
+        },
+      ],
+    },
+    screenshots: [
+      {
+        src: "/images/coros-today.png",
+        alt: "Mode Démo COROS Extended — Vue Aujourd'hui et anneaux biométriques",
+        caption:
+          "Vue Aujourd'hui (Mode Démo) — Anneaux Sommeil, Récupération et Effort, briefing quotidien et moniteur Santé & Vitals.",
+      },
+      {
+        src: "/images/coros-biologie.png",
+        alt: "Mode Démo COROS Extended — Onglet Biologie, Récupération et VFC",
+        caption:
+          "Biologie & Récupération (Mode Démo) — Suivi 7 jours de la VFC nocturne avec plage normale COROS, FC repos et courbe VFC intra-nuit.",
+      },
+      {
+        src: "/images/coros-effort.png",
+        alt: "Mode Démo COROS Extended — Onglet Effort, Charge et Fitness Lab",
+        caption:
+          "Effort & Fitness Lab (Mode Démo) — Charge d'entraînement (CTL/ATL), VO2max, seuils physiologiques et prédictions EvoLab (5 km au Marathon).",
+      },
+      {
+        src: "/images/coros-activites.png",
+        alt: "Mode Démo COROS Extended — Liste des activités multi-sports filtrables",
+        caption:
+          "Activités (Mode Démo) — Historique multi-sports filtrable (Course, Trail, Piste, Cyclisme, Musculation) avec indice Strain et métriques clés.",
+      },
+    ],
+    screenshotsSubtitle:
+      "Captures réalisées exclusivement en Mode Démo (données d'exemple), le compte connecté et l'archive Neon PostgreSQL étant strictement privés.",
   },
 ];
 

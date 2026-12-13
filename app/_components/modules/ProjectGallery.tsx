@@ -60,7 +60,7 @@ export function ProjectGallery({ screenshots, subtitle }: ProjectGalleryProps) {
               onClick={() => setActiveIndex(idx)}
               className="group flex flex-col gap-2.5 text-left rounded-2xl border border-border/80 bg-background/40 p-3 hover:border-primary/30 transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-white">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-background/80">
                 <Image
                   src={shot.src}
                   alt={shot.alt}
@@ -129,7 +129,7 @@ export function ProjectGallery({ screenshots, subtitle }: ProjectGalleryProps) {
                 alt={active.alt}
                 width={1440}
                 height={900}
-                className="max-h-[78vh] w-auto max-w-full rounded-2xl border border-white/15 object-contain bg-white shadow-2xl"
+                className="max-h-[78vh] w-auto max-w-full rounded-2xl border border-white/15 object-contain bg-zinc-950 shadow-2xl"
               />
 
               {screenshots.length > 1 && (

@@ -56,6 +56,18 @@ const TECH_KEYWORDS = [
   "RLS",
   "football-data.org",
   "Shadcn UI",
+  "COROS MCP",
+  "OAuth 2.1",
+  "PKCE",
+  "Neon PostgreSQL",
+  "Neon",
+  "AES-256-GCM",
+  "HMAC-SHA256",
+  "Liquid Glass UI",
+  "Recharts",
+  "Three.js",
+  "PWA",
+  "HttpOnly",
 ];
 
 // Helper pour formater automatiquement les paragraphes avec <Code>

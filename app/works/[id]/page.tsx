@@ -331,7 +331,7 @@ export default async function ProjectDetailPage({
         {project.screenshots && project.screenshots.length > 0 && (
           <ProjectGallery
             screenshots={project.screenshots}
-            subtitle="Captures réalisées sur l'application déployée pour conserver un aperçu permanent même si l'instance gratuite Supabase se met en veille."
+            subtitle={project.screenshotsSubtitle}
           />
         )}
 
