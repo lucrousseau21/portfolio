@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Code } from "@/app/_components/modules/Code";
 import { GithubIcon } from "@/app/_components/icons/GithubIcon";
-import { Project, ProjectCategory } from "@/lib/projects";
+import { Project, ProjectCategory, getProjectSubcategories } from "@/lib/projects";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +33,17 @@ const TECH_KEYWORDS = [
   "Tailwind CSS",
   "Prisma",
   "Stripe",
+  "Laravel 10",
+  "Laravel Fortify",
   "Laravel",
+  "Eloquent ORM",
+  "Eloquent",
+  "Blade",
+  "Vite",
+  "Boxicons",
+  "MVC",
+  "CSRF",
+  "CRUD",
   "Symfony",
   "PostgreSQL",
   "Docker",
@@ -156,7 +166,7 @@ export const ProjectCard = ({
       {/* Contenu textuel directement dans la case principale (sans cellule carrée en dessous) */}
       <div className="w-full md:w-[60%] flex-1 flex flex-col justify-between p-6 sm:p-7 md:p-8 gap-5">
         <div className="flex flex-col gap-3">
-          {/* Ligne des badges (Catégorie, Sous-catégorie, Date) */}
+          {/* Ligne des badges (Catégorie, Sous-catégories, Date) */}
           <div className="flex flex-wrap items-center gap-2">
             <Badge
               variant="outline"
@@ -165,9 +175,11 @@ export const ProjectCard = ({
               {project.category}
             </Badge>
 
-            <Badge variant="outline" className="text-xs font-mono">
-              {project.subcategory}
-            </Badge>
+            {getProjectSubcategories(project).map((sub) => (
+              <Badge key={sub} variant="outline" className="text-xs font-mono">
+                {sub}
+              </Badge>
+            ))}
 
             <span className="text-xs text-muted-foreground ml-auto font-mono">
               {project.date}

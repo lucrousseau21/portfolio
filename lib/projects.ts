@@ -32,6 +32,7 @@ export interface Project {
   description: string[];
   category: ProjectCategory;
   subcategory: ProjectSubcategory;
+  additionalSubcategories?: ProjectSubcategory[];
   technologies: string[];
   image: string;
   imageAlt: string;
@@ -521,7 +522,199 @@ export function encryptArchivePayload(value: unknown, key: Buffer): string {
     screenshotsSubtitle:
       "Captures réalisées exclusivement en Mode Démo (données d'exemple), le compte connecté et l'archive Neon PostgreSQL étant strictement privés.",
   },
+  {
+    id: "mmiphotos-laravel",
+    title: "MMIPhotos — Photothèque & Gestion d'Albums Laravel",
+    shortDescription:
+      "Application web fullstack de photothèque réalisée en BUT MMI S3 avec Laravel 10 : gestion d'albums, photos et tags en relation N-N, filtrage par étiquettes et authentification Laravel Fortify.",
+    description: [
+      "Projet de cours en binôme réalisé au semestre 3 du BUT MMI (IUT de Lens) dans le cadre du module de développement back-end Laravel. L'objectif était de concevoir une application complète de photothèque baptisée MMIPhotos permettant de parcourir des galeries, trier les clichés par tags et gérer ses propres albums.",
+      "Bien qu'il s'agisse d'une application Fullstack complète, le cœur du travail portait sur l'architecture back-end MVC sous Laravel 10 (PHP 8) : modélisation relationnelle MySQL via des migrations, relations Eloquent ORM (1-N entre albums et photos, N-N via la table pivot possede_tag), requêtes SQL préparées avec DB::select, contrôleurs dédiés (FirstController, AlbumController, PhotoController, TagsController) et authentification complète avec Laravel Fortify.",
+      "Côté front-end, l'interface repose sur le moteur de templates Blade avec héritage de layouts modulaires (template.blade.php et templatePhotos.blade.php), une mise en page en grille CSS compilée via Vite, la bibliothèque d'icônes Boxicons, des formulaires sécurisés (@csrf et method spoofing @method('DELETE')) ainsi qu'une visionneuse plein écran (lightbox) en JavaScript natif.",
+    ],
+    category: "Ecole",
+    subcategory: "Fullstack",
+    additionalSubcategories: ["Back"],
+    technologies: [
+      "Laravel 10",
+      "PHP",
+      "MySQL",
+      "Eloquent ORM",
+      "Laravel Fortify",
+      "Blade",
+      "Vite",
+      "CSS",
+      "JavaScript",
+      "Boxicons",
+    ],
+    image: "/images/mmiphotos-galerie.png",
+    imageAlt:
+      "Aperçu de MMIPhotos — Photothèque Laravel avec filtrage par tags et grille de photos",
+    imageClassName: "object-cover object-top",
+    imageContainerClassName: "bg-white",
+    githubUrl: "https://github.com/tomdspz/tp2LaravelProjet/tree/luc",
+    date: "Déc. 2023",
+    sortDate: "2023-12-18",
+    isTemplate: false,
+    context: "Projet de cours en binôme — BUT MMI S3 (IUT de Lens)",
+    role: "Développeur Back-end & Fullstack (Laravel)",
+    highlights: [
+      "Modélisation relationnelle MySQL par migrations (users, albums, photos, tags, possede_tag) et mapping Eloquent ORM (hasMany, belongsTo, belongsToMany).",
+      "Architecture MVC Laravel 10 avec quatre contrôleurs spécialisés et routes dynamiques contraintes par expression régulière (->where('id', '[0-9]+')).",
+      "Authentification complète via Laravel Fortify (inscription, connexion, hachage bcrypt, limitation anti-bruteforce RateLimiter) et protection des routes d'écriture par middleware auth.",
+      "Filtrage des photos par tag via jointure SQL paramétrée (INNER JOIN possede_tag) et suppression de photos réservée au propriétaire de l'album avec jeton CSRF.",
+      "Vues Blade avec héritage de gabarits, bundling des assets CSS/JS via Vite, couverture dynamique des albums et visionneuse plein écran en JavaScript natif.",
+    ],
+    architecture: {
+      summary:
+        "Pensé avant tout pour le cours de développement back-end Laravel, le projet articule une couche serveur MVC complète (routage, middleware auth, Eloquent ORM, SQL et Fortify) avec des vues Blade/Vite pour offrir une expérience Fullstack complète.",
+      flow: [
+        "Routes Web & Middleware Auth",
+        "Contrôleurs MVC (Laravel 10)",
+        "Eloquent ORM & SQL (MySQL)",
+        "Vues Blade + Vite + Lightbox JS",
+      ],
+      sections: [
+        {
+          title: "1. Modélisation relationnelle MySQL & Eloquent ORM",
+          description:
+            "Le schéma de base de données repose sur quatre migrations métier : albums (rattaché à un utilisateur via user_id), photos (rattaché à un album via album_id), tags et la table pivot possede_tag. Les modèles Eloquent déclarent les relations 1-N (Album -> Photos, User -> Albums) et N-N (Photos <-> Tags via belongsToMany) utilisées notamment lors de l'attachement des étiquettes à la création d'une photo ($p->tags()->attach($tags)).",
+          codeSnippet: {
+            filename: "app/Models/Album.php & app/Models/Photos.php",
+            language: "PHP (Eloquent)",
+            code: `class Album extends Model
+{
+    use HasFactory;
+    public $timestamps = false;
+
+    public function photos() {
+        return $this->hasMany(Photos::class, "album_id");
+    }
+
+    public function user() {
+        return $this->belongsTo(User::class, "user_id");
+    }
+}
+
+class Photos extends Model
+{
+    use HasFactory;
+    public $timestamps = false;
+    protected $table = 'photos';
+
+    public function album() {
+        return $this->belongsTo(Album::class, "album_id");
+    }
+
+    public function tags() {
+        return $this->belongsToMany(Tags::class, "possede_tag", "photo_id", "tag_id");
+    }
+}`,
+          },
+        },
+        {
+          title: "2. Routage HTTP, contrôleurs métiers & filtrage par tags",
+          description:
+            "Les routes déclarées dans routes/web.php isolent la consultation publique (galerie, liste des albums, détail d'un album et filtrage /tag/{id} contraints par regex) des actions protégées par le middleware auth (/account et contrôleurs ressources PhotoController, AlbumController et TagsController). FirstController combine Eloquent (Album::findOrFail) et requêtes SQL préparées via DB::select pour le filtrage par jointure sur possede_tag.",
+          codeSnippet: {
+            filename: "routes/web.php & app/Http/Controllers/FirstController.php",
+            language: "PHP (Laravel)",
+            code: `// routes/web.php — Contraintes numériques & middleware d'authentification
+Route::get("/", [FirstController::class, 'index']);
+Route::get("/albums", [FirstController::class, 'albums']);
+Route::get("/album/{id}", [FirstController::class, 'album'])->where('id', '[0-9]+');
+Route::get("/tag/{id}", [FirstController::class, 'tag'])->where('id', '[0-9]+');
+Route::get("/account", [FirstController::class, 'account'])->middleware("auth");
+
+Route::group(['middleware' => 'auth'], function () {
+    Route::resource('/photo', PhotoController::class)->only(["create", "store"]);
+    Route::resource('/album', AlbumController::class)->only(["create", "store"]);
+    Route::resource('/tags', TagsController::class)->only(["create", "store"]);
+});
+
+// FirstController::tag() — Filtrage SQL paramétré par jointure N-N
+function tag($id) {
+    $images = DB::select(
+        "SELECT * FROM photos INNER JOIN possede_tag ON photos.id = possede_tag.photo_id WHERE possede_tag.tag_id = ?",
+        [$id]
+    );
+    $tags = DB::select("SELECT * FROM tags");
+    return view("index", ["images" => $images], ["tags" => $tags]);
+}`,
+          },
+        },
+        {
+          title: "3. Authentification Laravel Fortify & contrôle propriétaire",
+          description:
+            "L'authentification s'appuie sur Laravel Fortify (FortifyServiceProvider) avec vues Blade personnalisées (auth.login, auth.register), validation stricte via CreateNewUser (unicité de l'e-mail, hachage bcrypt) et limitation à 5 tentatives par minute (RateLimiter). Dans le tableau de bord (/account), l'utilisateur retrouve uniquement ses albums (WHERE user_id = Auth::user()->id) et peut créer des tags ; sur la fiche d'un album, le bouton de suppression n'est rendu et traité que pour le propriétaire.",
+          codeSnippet: {
+            filename: "resources/views/detailAlbum.blade.php & PhotoController.php",
+            language: "Blade / PHP",
+            code: `{{-- Bouton de suppression conditionné au propriétaire de l'album --}}
+@if($album->user_id == Auth::id())
+    <form action="{{ route('photo.destroy', $img->id) }}" method="POST">
+        @csrf
+        @method('DELETE')
+        <button type="submit">Supprimer</button>
+    </form>
+@endif
+
+// app/Http/Controllers/PhotoController.php
+public function destroy($id)
+{
+    $photo = Photos::find($id);
+    if (!$photo) {
+        return redirect()->back();
+    }
+    Storage::delete($photo->url);
+    $photo->delete();
+    return redirect()->back();
+}`,
+          },
+        },
+        {
+          title: "4. Templates Blade modulaires, Vite & visionneuse Lightbox",
+          description:
+            "Deux gabarits parents structurent l'interface : template.blade.php (barre de navigation MMIPhotos avec icônes Boxicons et police Google Fonts Kanit) et templatePhotos.blade.php, qui ajoute la barre de filtres par tags au-dessus de la grille CSS responsive. Vite compile les feuilles de style et scripts (resources/css/app.css, resources/js/app.js), la couverture de chaque album est résolue dynamiquement via optional($photos->where('album_id', $a->id)->first())->url avec image par défaut, et un script JavaScript natif gère l'affichage plein écran en modale (.overlay) au clic sur chaque cliché.",
+        },
+      ],
+    },
+    screenshots: [
+      {
+        src: "/images/mmiphotos-galerie.png",
+        alt: "Page d'accueil MMIPhotos — Galerie de photos et barre de filtres par tags",
+        caption:
+          "Galerie principale (/) — Barre de navigation MMIPhotos, filtres dynamiques par tags (neige, vacances, mer, repas) et grille CSS de photos avec visionneuse lightbox au clic.",
+      },
+      {
+        src: "/images/mmiphotos-albums.png",
+        alt: "Page Albums MMIPhotos — Grille des albums avec couverture dynamique",
+        caption:
+          "Catalogue d'albums (/albums) — Raccourci de création d'album et cartes générées dynamiquement avec la première photo associée à chaque album.",
+      },
+      {
+        src: "/images/mmiphotos-album-detail.png",
+        alt: "Détail d'un album MMIPhotos avec boutons de suppression propriétaire",
+        caption:
+          "Détail d'un album (/album/{id}) — Affichage des clichés de l'album, lien d'ajout de photo et bouton Supprimer (@csrf + @method('DELETE')) réservé au créateur.",
+      },
+      {
+        src: "/images/mmiphotos-account.png",
+        alt: "Tableau de bord utilisateur MMIPhotos après connexion Laravel Fortify",
+        caption:
+          "Espace personnel (/account) — Tableau de bord protégé par middleware auth (Laravel Fortify) permettant de créer des tags et de gérer ses propres albums.",
+      },
+    ],
+    screenshotsSubtitle:
+      "Captures réalisées en exécutant l'application Laravel en local avec la base de données du projet.",
+  },
 ];
+
+export function getProjectSubcategories(project: Project): ProjectSubcategory[] {
+  return Array.from(
+    new Set([project.subcategory, ...(project.additionalSubcategories ?? [])])
+  );
+}
 
 export function getProjectById(id: string): Project | undefined {
   return PROJECTS.find((project) => project.id === id);

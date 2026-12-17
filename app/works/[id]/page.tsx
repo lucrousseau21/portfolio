@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import {
   PROJECTS,
   getProjectById,
+  getProjectSubcategories,
   getProjectsSortedByDate,
 } from "@/lib/projects";
 import {
@@ -114,9 +115,11 @@ export default async function ProjectDetailPage({
           >
             {project.category}
           </Badge>
-          <Badge variant="outline" className="text-xs font-mono">
-            {project.subcategory}
-          </Badge>
+          {getProjectSubcategories(project).map((sub) => (
+            <Badge key={sub} variant="outline" className="text-xs font-mono">
+              {sub}
+            </Badge>
+          ))}
           {project.isTemplate && (
             <Badge
               variant="secondary"
@@ -232,7 +235,7 @@ export default async function ProjectDetailPage({
             Spécialité & Année
           </span>
           <p className="text-sm font-medium text-foreground">
-            {project.subcategory} · {project.date}
+            {getProjectSubcategories(project).join(" · ")} · {project.date}
           </p>
         </Card>
       </Section>
