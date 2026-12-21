@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import {
   ProjectCategory,
   ProjectSubcategory,
+  getProjectSubcategories,
   getProjectsSortedByDate,
 } from "@/lib/projects";
 import { RotateCcw, SearchX } from "lucide-react";
@@ -27,7 +28,8 @@ export function WorksClient() {
     return getProjectsSortedByDate().filter((project) => {
       const matchCategory = selectedCategory === null || project.category === selectedCategory;
       const matchSubcategory =
-        selectedSubcategory === null || project.subcategory === selectedSubcategory;
+        selectedSubcategory === null ||
+        getProjectSubcategories(project).includes(selectedSubcategory);
       return matchCategory && matchSubcategory;
     });
   }, [selectedCategory, selectedSubcategory]);
